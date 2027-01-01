@@ -25,3 +25,23 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npm run dist
       - run: test -s dist/index.html
+      - name: Check Chromium and Poppler
+        run: |
+          google-chrome --version
+          if ! command -v pdfinfo >/dev/null || ! command -v pdftotext >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y poppler-utils
+          fi
+      - name: Export the development CV
+        env:
+          PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
+        run: npm run test:export
+      - name: Export the production CV
+        env:
+          PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
+        run: |
+          npm run dist:serve &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          npm run pdf
+          node test/scripts/export.js
