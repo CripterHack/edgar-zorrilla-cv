@@ -17,7 +17,7 @@
     "test:deleteFiles": "node test/scripts/deleteFiles.js",
     "test:cafe": "testcafe chromium test/",
     "test:e2e": "concurrently \"npm run dev\" \"npm run test:cafe\" --success first --kill-others --raw",
-    "test:export": "SCRIPT=export npm run test:deleteFiles && npm run export && mocha test/scripts/export.js",
+    "test:export": "npm run export && node test/scripts/export.js",
     "test:dist": "npm run dist && concurrently \"npm run dist:serve\" \"npm run test:cafe\" --success first --kill-others --raw",
     "test": "npm run test:export && npm run test:dist && npm run test:e2e",
     "export": "concurrently \"npm run dev\" \"npm run pdf\" --success first --kill-others --raw",
@@ -28,10 +28,9 @@
     "@fontsource/aileron": "^4.5.0",
     "font-awesome": "4.7.0",
     "js-yaml": "3.13.1",
-    "material-design-icons": "3.0.1",
     "material-icons": "0.2.3",
     "puppeteer-core": "^1.9.0",
-    "vue": "2.5.17",
+    "vue": "2.7.16",
     "vue-router": "3.0.1"
   },
   "devDependencies": {
@@ -73,11 +72,9 @@
     "lolex": "2.7.5",
     "mocha": "5.2.0",
     "mv": "2.1.1",
-    "node": "10.11.0",
     "opn": "5.4.0",
     "optimize-css-assets-webpack-plugin": "5.0.1",
     "ora": "3.0.0",
-    "pdf-image": "2.0.0",
     "postcss": "8.4.31",
     "postcss-cssnext": "3.1.0",
     "puppeteer": "5.2.1",
@@ -92,17 +89,17 @@
     "testcafe-hammerhead": "14.2.7",
     "url-exists": "1.0.3",
     "url-loader": "1.1.1",
-    "vue-loader": "15.4.2",
+    "vue-loader": "15.11.1",
     "vue-style-loader": "4.1.2",
-    "vue-template-compiler": "2.5.17",
-    "webpack": "4.20.2",
+    "vue-template-compiler": "2.7.16",
+    "webpack": "4.47.0",
     "webpack-bundle-analyzer": "3.6.0",
     "webpack-dev-middleware": "3.4.0",
     "webpack-hot-middleware": "2.24.2",
     "webpack-merge": "4.1.4"
   },
   "engines": {
-    "node": ">= 8.5.0",
-    "npm": ">= 5.0.0"
+    "node": "22.x",
+    "npm": "10.x"
   }
 }

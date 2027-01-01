@@ -8,6 +8,19 @@ Table of Contents
 
 [Export](#export)
 
+## Install and build
+
+Use the Node.js version in `.nvmrc` with npm 10. On Linux, install Chromium and point Puppeteer to that executable.
+
+```sh
+nvm use
+PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true npm ci
+npm run dist
+PUPPETEER_EXECUTABLE_PATH="$(command -v chromium)" npm run export
+```
+
+The build goes to `dist/`. Puppeteer writes the PDF and PNG to `dist/cv/`.
+
 <br><br>
 
 ## Templates
@@ -76,6 +89,8 @@ All fonts are installed via npm. To add a new font, search for the associated np
 ## Export
 
 Resumes are being exported with [Puppeteer](https://github.com/GoogleChrome/puppeteer).
+
+Run `npm run test:export` with Chromium and Poppler's `pdfinfo` and `pdftotext` installed. The check exports both formats and verifies the PDF page size and text bounds and the PNG dimensions. Set `PORT` to use a different local development port.
 
 ### Box Shadows
 
