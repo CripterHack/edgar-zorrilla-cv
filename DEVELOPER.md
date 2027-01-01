@@ -8,6 +8,19 @@ Table of Contents
 
 [Export](#export)
 
+## Install and build
+
+Use the Node.js version in `.nvmrc` with npm 10. On Linux, install Chromium and point Puppeteer to that executable.
+
+```sh
+nvm use
+PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true npm ci
+npm run dist
+PUPPETEER_EXECUTABLE_PATH="$(command -v chromium)" npm run export
+```
+
+The build goes to `dist/`. Puppeteer writes the PDF and PNG to `dist/cv/`.
+
 <br><br>
 
 ## Templates
