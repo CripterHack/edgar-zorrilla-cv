@@ -15,7 +15,12 @@ export default {
 @import "../node_modules/@fontsource/aileron/700.css";
 @import "../src/assets/fonts/bigjohn.css";
 @import '../node_modules/font-awesome/css/font-awesome.css';
-@import '../node_modules/material-design-icons/iconfont/material-icons.css';
+@import '../node_modules/material-icons/iconfont/material-icons.css';
+
+.material-icons {
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: 'liga';
+}
 
 body {
   padding: 0;
