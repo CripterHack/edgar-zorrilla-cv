@@ -90,6 +90,8 @@ All fonts are installed via npm. To add a new font, search for the associated np
 
 Resumes are being exported with [Puppeteer](https://github.com/GoogleChrome/puppeteer).
 
+Run `npm run test:export` with Chromium and Poppler's `pdfinfo` and `pdftotext` installed. The check exports both formats and verifies the PDF page size and text bounds and the PNG dimensions. Set `PORT` to use a different local development port.
+
 ### Box Shadows
 
 [Electroshot](https://github.com/mixu/electroshot) uses Electron to generate PDF-files. Since Chrome does not export box-shadows properly, every resume uses [chrome-shadow-fixer](https://github.com/salomonelli/chrome-shadow-fixer).

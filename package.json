@@ -17,7 +17,7 @@
     "test:deleteFiles": "node test/scripts/deleteFiles.js",
     "test:cafe": "testcafe chromium test/",
     "test:e2e": "concurrently \"npm run dev\" \"npm run test:cafe\" --success first --kill-others --raw",
-    "test:export": "SCRIPT=export npm run test:deleteFiles && npm run export && mocha test/scripts/export.js",
+    "test:export": "npm run export && node test/scripts/export.js",
     "test:dist": "npm run dist && concurrently \"npm run dist:serve\" \"npm run test:cafe\" --success first --kill-others --raw",
     "test": "npm run test:export && npm run test:dist && npm run test:e2e",
     "export": "concurrently \"npm run dev\" \"npm run pdf\" --success first --kill-others --raw",
