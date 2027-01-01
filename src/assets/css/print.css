@@ -14,7 +14,57 @@
     table-layout: fixed;
   }
   html,body,.page-wrapper,.page{padding:0;margin:0;page-break-after:always}
-  .page{width:210mm}
   .page,.page-wrapper,.page-inner{height:297mm}
   .section-content{padding-left:0!important}
   body,.page-wrapper{padding:0!important}
+
+  #PageCV {
+    width: 210mm;
+    height: 297mm;
+    max-height: none;
+  }
+
+  #PageCV .banner {
+    height: 210px;
+    align-items: flex-start;
+  }
+
+  #PageCV .banner__container {
+    flex: 1;
+    min-width: 0;
+  }
+
+  #PageCV .banner .section {
+    margin-top: 0 !important;
+    line-height: 1.05;
+  }
+
+  #PageCV .picture {
+    width: 150px;
+    height: 150px;
+    margin: 8px 14px 0 0;
+  }
+
+  #PageCV .banner__fullname {
+    font-size: 56px;
+    letter-spacing: -3px;
+    margin-top: 0;
+  }
+
+  #PageCV .banner__position {
+    font-size: 29px;
+    line-height: 1.1;
+  }
+
+  #PageCV .banner__position--sub {
+    font-size: 14px;
+    line-height: 1.1;
+  }
+
+  #PageCV .content__right > .section {
+    margin: 8px 0;
+  }
+
+  #PageCV .content__right .section-content__item {
+    margin-bottom: 3px;
+  }

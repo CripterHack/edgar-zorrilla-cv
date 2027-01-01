@@ -35,14 +35,16 @@ async function exportResume({ browserFactory, url, outputDir, printCss, wait = w
             await page.addStyleTag({ path: printCss });
             if (typeof page.emulateMediaType === 'function') await page.emulateMediaType('print');
             else await page.emulateMedia('print');
-            await page.screenshot({
-                path: path.join(outputDir, 'edgar-zorrilla-cv.png'),
-                fullPage: true,
-                omitBackground: false
+            const cv = await page.waitForSelector('#PageCV', { visible: true });
+            await page.evaluate(() => document.fonts.ready.then(() => undefined));
+            await cv.screenshot({
+                path: path.join(outputDir, 'edgar-zorrilla-cv.png')
             });
             await page.pdf({
                 path: path.join(outputDir, 'edgar-zorrilla-cv.pdf'),
                 format: 'A4',
+                preferCSSPageSize: true,
+                printBackground: true,
                 margin: { top: '0px', right: '0px', bottom: '0px', left: '0px' }
             });
         } finally {
@@ -57,9 +59,10 @@ module.exports = { exportResume, waitForServer };
 
 if (require.main === module) {
     const config = require('../config');
+    const port = process.env.PORT || config.dev.port;
     exportResume({
         browserFactory: require('puppeteer'),
-        url: `http://localhost:${config.dev.port}/#/`,
+        url: `http://localhost:${port}/#/`,
         outputDir: path.join(__dirname, '../dist/cv'),
         printCss: path.join(__dirname, '../src/assets/css/print.css')
     }).then(() => console.log('Finished exports.'), error => {

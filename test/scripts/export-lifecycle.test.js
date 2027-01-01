@@ -14,7 +14,18 @@ function fixture(t, failPdf) {
         goto: async () => calls.push('goto'),
         addStyleTag: async () => calls.push('css'),
         emulateMediaType: async value => calls.push(value),
-        screenshot: async ({ path: file }) => { fs.writeFileSync(file, 'fake png'); calls.push('png'); },
+        waitForSelector: async (selector, options) => {
+            assert.equal(selector, '#PageCV');
+            assert.deepEqual(options, { visible: true });
+            calls.push('cv ready');
+            return {
+                screenshot: async ({ path: file }) => {
+                    fs.writeFileSync(file, 'fake png');
+                    calls.push('png');
+                }
+            };
+        },
+        evaluate: async () => calls.push('fonts ready'),
         pdf: async ({ path: file }) => {
             calls.push('pdf');
             if (failPdf) throw new Error('PDF fixture failed');
@@ -35,7 +46,9 @@ function fixture(t, failPdf) {
 test('exports exactly one PNG and PDF before closing the browser', async t => {
     const { calls, outputDir, run } = fixture(t, false);
     await run();
-    assert.deepEqual(calls, ['ready', 'goto', 'css', 'print', 'png', 'pdf', 'page closed', 'browser closed']);
+    assert.deepEqual(calls, [
+        'ready', 'goto', 'css', 'print', 'cv ready', 'fonts ready', 'png', 'pdf', 'page closed', 'browser closed'
+    ]);
     assert.deepEqual(fs.readdirSync(outputDir).sort(), ['edgar-zorrilla-cv.pdf', 'edgar-zorrilla-cv.png']);
 });
 
