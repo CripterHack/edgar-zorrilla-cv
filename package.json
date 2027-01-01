@@ -30,7 +30,7 @@
     "js-yaml": "3.13.1",
     "material-icons": "0.2.3",
     "puppeteer-core": "^1.9.0",
-    "vue": "2.5.17",
+    "vue": "2.7.16",
     "vue-router": "3.0.1"
   },
   "devDependencies": {
@@ -89,9 +89,9 @@
     "testcafe-hammerhead": "14.2.7",
     "url-exists": "1.0.3",
     "url-loader": "1.1.1",
-    "vue-loader": "15.4.2",
+    "vue-loader": "15.11.1",
     "vue-style-loader": "4.1.2",
-    "vue-template-compiler": "2.5.17",
+    "vue-template-compiler": "2.7.16",
     "webpack": "4.47.0",
     "webpack-bundle-analyzer": "3.6.0",
     "webpack-dev-middleware": "3.4.0",
